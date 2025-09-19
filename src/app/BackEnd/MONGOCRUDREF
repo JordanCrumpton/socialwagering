@@ -1,0 +1,39 @@
+// Save a new user
+const newUser = new User({ firstName: "Jordan", lastName: "Smith", email: "jordan@example.com" });
+await newUser.save();
+
+// Find all users with a first name
+const users = await User.find({ firstName: "Jordan" });
+
+// Find one user by first name
+const user = await User.findOne({ firstName: "Jordan" });
+
+// Find a user by ID
+const userById = await User.findById("60d5f88b0a2b8a5e38f9b8b1");
+
+// Update a user by first name
+await User.updateOne({ firstName: "Jordan" }, { lastName: "Brown" });
+
+// Update multiple users with the same first name
+await User.updateMany({ firstName: "Jordan" }, { lastName: "Brown" });
+
+// Find and update a user by ID
+await User.findByIdAndUpdate("60d5f88b0a2b8a5e38f9b8b1", { lastName: "Brown" });
+
+// Delete a user by first name
+await User.deleteOne({ firstName: "Jordan" });
+
+// Delete multiple users by first name
+await User.deleteMany({ firstName: "Jordan" });
+
+// Find and delete a user by ID
+await User.findByIdAndDelete("60d5f88b0a2b8a5e38f9b8b1");
+
+// Populate referenced documents (assuming a reference exists)
+const userWithDetails = await User.findOne({ firstName: "Jordan" }).populate("details");
+
+// Convert query result to plain JavaScript object
+const plainUsers = await User.find({ firstName: "Jordan" }).lean();
+
+// Execute query with a promise
+const execUsers = await User.find({ firstName: "Jordan" }).exec();
